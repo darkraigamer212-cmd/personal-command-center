@@ -1,0 +1,474 @@
+﻿:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #05060d;
+  color: #f8fafc;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #101429 0%, #05060d 55%, #02030a 100%);
+  color: #e2e8f0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+textarea,
+input {
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  padding: 32px 24px;
+  background: linear-gradient(180deg, rgba(8, 12, 24, 0.94), rgba(12, 17, 34, 0.98));
+  border-right: 1px solid rgba(148, 163, 184, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.brand span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+  color: white;
+  font-size: 1.35rem;
+}
+
+.brand h1,
+.brand p {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 1.45rem;
+  text-transform: lowercase;
+}
+
+.brand p {
+  color: #94a3b8;
+  font-size: 0.92rem;
+}
+
+.nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  color: #cbd5e1;
+  background: transparent;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(59, 130, 246, 0.16);
+  color: #ffffff;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  color: #94a3b8;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.content {
+  padding: 32px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 2.6vw, 3rem);
+}
+
+h2 {
+  font-size: 1.85rem;
+}
+
+.glass-card,
+.hero-card {
+  background: rgba(8, 12, 24, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 28px;
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.26);
+  padding: 28px;
+  backdrop-filter: blur(18px);
+}
+
+.page-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.small-card {
+  min-height: 220px;
+}
+
+.stretch-card {
+  grid-column: span 2;
+}
+
+.hero-panel {
+  position: relative;
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay,
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 23, 0.5), rgba(7, 11, 23, 0.85));
+}
+
+.hero-copy-block,
+.hero-stats,
+.image-card > div {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy-block {
+  max-width: 520px;
+}
+
+.hero-copy-block h1 {
+  color: #ffffff;
+}
+
+.hero-copy-block p {
+  color: #dbeafe;
+  margin-top: 16px;
+}
+
+.hero-pill {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.18);
+  color: #dbeafe;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: end;
+}
+
+.weather-card,
+.goal-card,
+.project-summary,
+.stats-overview,
+.facts-card {
+  min-height: 260px;
+}
+
+.weather-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.weather-metrics,
+.stat-grid.compact {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.weather-metrics div,
+.stat-grid.compact div {
+  background: rgba(15, 23, 42, 0.92);
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+}
+
+.weather-metrics p,
+.stat-grid.compact p {
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.goal-card p,
+.project-summary p,
+.stats-overview p,
+.facts-card p {
+  color: #cbd5e1;
+}
+
+.status-pill,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  background: rgba(59, 130, 246, 0.16);
+  color: #dbeafe;
+  font-size: 0.88rem;
+}
+
+.progress-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.progress-tile {
+  border-radius: 22px;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.progress-tile h3 {
+  margin-bottom: 12px;
+}
+
+.stat-panel {
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.detail-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+}
+
+.detail-list li {
+  margin-bottom: 10px;
+}
+
+.image-card {
+  position: relative;
+  min-height: 260px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.image-card > div {
+  position: relative;
+  z-index: 1;
+}
+
+.body-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.fact-copy {
+  margin: 0 0 20px;
+  color: #cbd5e1;
+}
+
+.fact-panel {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  min-height: 150px;
+}
+
+.history-item {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(12, 17, 30, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.history-item span {
+  display: block;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+
+.task-form {
+  display: flex;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+task-form input,
+textarea,
+button {
+  font: inherit;
+}
+
+.task-form input,
+textarea {
+  flex: 1;
+  min-height: 52px;
+  padding: 16px;
+  background: rgba(14, 20, 39, 0.95);
+}
+
+.task-list {
+  display: grid;
+  gap: 12px;
+}
+
+.task-item {
+  width: 100%;
+  padding: 18px;
+  text-align: left;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.92);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #cbd5e1;
+}
+
+.task-item.done {
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  color: white;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn.subtle {
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+}
+
+.error {
+  margin-top: 14px;
+  color: #fb7185;
+}
+
+@media (max-width: 1080px) {
+  .page-grid,
+  .grid-3,
+  .body-grid,
+  .weather-metrics,
+  .stat-grid.compact {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    min-height: auto;
+  }
+
+  .nav-item {
+    flex: 1;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .content {
+    padding: 18px;
+  }
+
+  .sidebar {
+    padding: 20px 16px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
